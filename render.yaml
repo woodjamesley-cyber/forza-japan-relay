@@ -1,0 +1,15 @@
+# Render Blueprint for the FORZA MOBILE: JAPAN relay.
+# In Render: New -> Blueprint -> connect this repo. Or run deploy-render.mjs.
+services:
+  - type: web
+    name: forza-japan-relay
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
